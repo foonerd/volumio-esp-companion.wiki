@@ -10,10 +10,27 @@ It grows out of [rpi-waveshare28](https://github.com/foonerd/rpi-waveshare28), t
 
 | Page | What it is for |
 | --- | --- |
-| [[Boards]] | The boards the project targets, what each carries, and where each stands. |
+| [[Connections]] | How the panel meets the player: the network, the optional serial cable, the board's headers. |
+| [[Boards]] | The boards the project targets, what each carries, the pin map, and where each stands. |
 | [[Building]] | The toolchain, the build, the image and the flash command. |
 
 ## How it is put together
+
+```mermaid
+flowchart LR
+    subgraph LAN
+        V[Volumio player<br/>REST on :3000, mDNS _Volumio._tcp] <-- Wi-Fi --> B
+        subgraph B[ESP32 display board]
+            direction TB
+            FW[firmware/&lt;vendor&gt;-&lt;model&gt;<br/>pins, bring-up, capabilities] --> RT[runtime<br/>loop, Volumio client, art]
+            RT --> C[core<br/>pages, surface, state]
+            FW --> D[drivers<br/>touch, expander, codec]
+            FW --> P[platform/esp-idf<br/>Wi-Fi, NVS, mDNS, HTTP]
+            C -- DrawTarget --> LCD[(panel)]
+            D -- hal::Touch --> RT
+        end
+    end
+```
 
 | Layer | Where | Holds |
 | --- | --- | --- |
@@ -27,6 +44,31 @@ It grows out of [rpi-waveshare28](https://github.com/foonerd/rpi-waveshare28), t
 
 Today `core/` and `hal/` exist as contracts and `firmware/waveshare-esp32-c5-touch-lcd-28/` boots its board; the rest arrives with the port, in the order drivers, runtime, platform, sim.
 
+```mermaid
+flowchart TB
+    core[core · no_std · pages, surface, state, protocol types]
+    hal[hal · no_std · traits + capabilities]
+    drivers[drivers/&lt;chip&gt; · no_std · embedded-hal]
+    runtime[runtime · std, portable · the application]
+    platform[platform/esp-idf · std + esp-idf-svc]
+    firmware[firmware/&lt;vendor&gt;-&lt;model&gt; · the device, the image]
+    sim[sim · the runtime on a desktop window]
+
+    core --> hal
+    runtime --> core
+    runtime --> hal
+    drivers --> hal
+    platform --> hal
+    firmware --> runtime
+    firmware --> drivers
+    firmware --> platform
+    sim --> runtime
+```
+
+Arrows read "depends on". Nothing above `runtime` knows ESP-IDF; nothing in `core` or `hal` knows std.
+
 ## Talking to the player
 
-The companion is a client of the player over the LAN, as the Volumio apps are: it finds the player by mDNS (`_Volumio._tcp` on port 3000, as the player advertises itself) or by an address you give it, polls the player's state over its REST interface, and sends transport and volume the same way. Nothing is installed on the player.
+![The player and the panel on one network](images/connections/network.png)
+
+The companion is a client of the player over the LAN, as the Volumio apps are: it finds the player by mDNS (`_Volumio._tcp` on port 3000, as the player advertises itself) or by an address you give it, polls the player's state over its REST interface, and sends transport and volume the same way. Nothing is installed on the player. [[Connections]] has the detail and the one cable you might run.

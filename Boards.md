@@ -41,7 +41,38 @@ The first board, from Waveshare's product page:
 | Buttons | RESET, BOOT (usable as a general-purpose button) |
 | In the box | SH1.0 12-pin cable, two SH1.0 4-pin cables, the speaker, optionally a 1000 mAh battery |
 
-The pin map, the role of the CH32V003 on the display and touch lines, and the bus the external I2C header shares are taken from the schematic as the bring-up reaches each; this page gains them then.
+### Pin map
+
+From Waveshare's schematic and the board-connections table in its repository, read 17 October 2026. Directions are from the ESP32-C5's side.
+
+| Function | ESP32-C5 pin |
+| --- | --- |
+| I2C, one bus shared by every onboard device and the I2C header | SDA GPIO 0, SCL GPIO 1; 2 kΩ pull-ups to 3.3 V on the board |
+| SPI, shared by the LCD and the TF card | SCK GPIO 6, MOSI GPIO 7, MISO GPIO 8 |
+| LCD (ST7789) | DC GPIO 9, CS GPIO 10; reset on the IO expander's EXIO1; backlight on the expander's PWM |
+| TF card | CS GPIO 23, SPI mode |
+| Touch (CST3530, I2C 0x58) | INT GPIO 5; reset on the expander's EXIO0 |
+| IMU (QMI8658) | INT1 GPIO 4 |
+| I2S to the codec (ES8311) | BCLK GPIO 24, LRCK GPIO 25, data in GPIO 26, data out GPIO 27; no external MCLK |
+| USB | D− GPIO 13, D+ GPIO 14 (USB Serial/JTAG; also on J8) |
+| UART0 | TXD GPIO 11, RXD GPIO 12 (J6); the serial console by default |
+| BOOT button | GPIO 28 |
+| IO expander (CH32V003, I2C 0x24) | EXIO0 touch reset, EXIO1 LCD reset, EXIO2 RTC interrupt, EXIO3 amplifier enable, EXIO4–7 on pads and J8; PWM the backlight; ADC the battery |
+| Free | GPIO 2, GPIO 3 (on J8) |
+
+The expander owns the resets and the backlight, so the firmware brings it up first, releases the resets, then the panel, then the touch. Its firmware is programmed at the factory.
+
+### Headers
+
+![J8, J5 and J6 as the schematic numbers them](images/connections/headers.png)
+
+| Header | Pins, from pin 1 | What it is for |
+| --- | --- | --- |
+| J8, SH1.0 12-pin | GND, USB 5 V, USB D−, USB D+, GND, 3V3, GPIO 2, GPIO 3, EXIO6, EXIO7, BOOT0, CHIP_PU | Power, USB and a few lines on one cable, to a case or a dock |
+| J5, I2C 4-pin | SCL, SDA, 3V3, GND | The board's own I2C bus, for adding a peripheral; see [[Connections]] |
+| J6, UART 4-pin | RXD, TXD, 3V3, GND | UART0; the serial link to a Pi; see [[Connections]] |
+
+Pin 1 is as the schematic numbers it; check the silkscreen before wiring.
 
 ## The Raspberry Pi panel it descends from
 
@@ -54,6 +85,7 @@ Any vendor's ESP32 display board is in scope after the three siblings, SPI panel
 ## Sources
 
 - Waveshare, ESP32-C5-Touch-LCD-2.8 product page: https://www.waveshare.com/product/esp32-related/displays/lcd-spi-qspi/esp32-c5-touch-lcd-2.8.htm
-- Waveshare wiki, ESP32-C5-Touch-LCD-2.8: http://docs.waveshare.com/ESP32-C5-Touch-LCD-2.8
+- Waveshare docs, ESP32-C5-Touch-LCD-2.8: https://docs.waveshare.com/ESP32-C5-Touch-LCD-2.8
+- Waveshare's board repository, with the schematic and the board-connections table: https://github.com/waveshareteam/ESP32-C5-Touch-LCD-2.8
 - Espressif, ESP32-C6 product page (2.4 GHz Wi-Fi 6): https://www.espressif.com/en/products/socs/esp32-c6
 - rpi-waveshare28, Hardware: https://github.com/foonerd/rpi-waveshare28
