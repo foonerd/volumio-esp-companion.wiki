@@ -20,7 +20,7 @@ The companion is configured from a microSD card. You write one text file on any 
    player = http://192.168.1.50:3000
    ```
 
-   The player's address is its IP address, as shown in Volumio under Settings > Network, with `http://` before and `:3000` after. Names ending in `.local` do not work here: the device has no mDNS resolver. Everything else in the file is optional; the template explains each line.
+   The player's address is its IP address, as shown in Volumio under Settings > Network, with `http://` before and `:3000` after. Names ending in `.local` do not work here: the device has no mDNS resolver. A fourth line, `name = kitchen-panel`, names the device in your router's device list; without it the device is `espressif`. Everything else in the file is optional; the template explains each line.
 
 4. Save. Eject the card properly (Windows: "Safely remove"; macOS: the eject arrow; Linux: unmount), then take it out.
 5. Put the card in the device's slot and power the device. The screen lights within a few seconds, shows the network it joined and its address, and once the player answers, the face.
@@ -36,6 +36,7 @@ One `key = value` per line. Lines starting with `#` are comments. Everything aft
 | --- | --- | --- |
 | `wifi_ssid` | The network's name | none: the device runs without a network |
 | `wifi_password` | The network's password; empty or absent for an open network | none |
+| `name` | The device's name on your network, as your router's device list shows it: letters, digits and hyphens, up to 30, no spaces | `espressif` |
 | `player` | `http://ADDRESS:3000` | `http://volumio.local:3000`, which the device cannot resolve: set it |
 | `rotation` | `0`, `90`, `180`, `270` degrees clockwise | `0` |
 | `theme` | `ink`, `dusk`, `studio`, `night` | `ink` |
