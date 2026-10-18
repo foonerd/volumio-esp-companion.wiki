@@ -4,7 +4,7 @@ Now playing, transport, volume and album art on an ESP32 touch panel, talking to
 
 It grows out of [rpi-waveshare28](https://github.com/foonerd/rpi-waveshare28), the Raspberry Pi runtime for the Waveshare 2.8" SPI LCD. Peter of [PIXIS](https://github.com/PIXISREPO/VOLUMIO-4-TOUCH), who tested that runtime on the PIXIS CB-1, asked for the same on the Waveshare ESP32-C5-Touch-LCD-2.8 and sent the first board. Thank you, Peter.
 
-**Where the project stands.** Pre-alpha. Every layer exists and is tested on a desktop: the pages, the application loop, the Volumio client, the album-art decoder, the two drivers the first board needs, the ESP-IDF platform crate, and a firmware for the Waveshare ESP32-C5-Touch-LCD-2.8 that brings the board up and runs the application on it. The simulator shows the face against a live player. The firmware has not yet met its board: the bring-up order and the panel's settings are the vendor's, read from source, and the first bench run confirms or corrects them. There is nothing to install; there is something to build and flash, and [[Building]] says how.
+**Where the project stands.** Pre-alpha. Every layer exists and is tested on a desktop: the pages, the application loop, the Volumio client, the album-art decoder, the two drivers the first board needs, the ESP-IDF platform crate, and a firmware for the Waveshare ESP32-C5-Touch-LCD-2.8 that brings the board up and runs the application on it. The simulator shows the face against a live player. The firmware boots on its board: the panel lights, the status page shows, both Wi-Fi bands scan, and the device takes its network and player from a microSD card ([[Card setup]]). Not yet seen on the board: a touch, a player's face, album art, sound. There is nothing to install; there is something to build and flash, and [[Building]] says how.
 
 ## Start here
 
@@ -13,6 +13,7 @@ It grows out of [rpi-waveshare28](https://github.com/foonerd/rpi-waveshare28), t
 | [[Connections]] | How the panel meets the player: the network, the optional serial cable, the board's headers. |
 | [[Boards]] | The boards the project targets, what each carries, the pin map, and where each stands. |
 | [[Building]] | The toolchain, the build, the image and the flash command. |
+| [[Card setup]] | How to give the device its network and its player: one text file on a microSD card. |
 
 ## How it is put together
 

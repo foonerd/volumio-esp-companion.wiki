@@ -4,3 +4,4 @@
 - [[Connections]]
 - [[Boards]]
 - [[Building]]
+- [[Card setup]]

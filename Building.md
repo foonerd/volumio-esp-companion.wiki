@@ -54,13 +54,7 @@ cd firmware/waveshare-esp32-c5-touch-lcd-28
 cargo build --release
 ```
 
-To have the firmware join your network, give it the credentials at build time; they are compiled into the image:
-
-```sh
-WIFI_SSID=yournet WIFI_PASS=yourpass cargo build --release
-```
-
-Without them the firmware starts Wi-Fi, scans, says the connect step is skipped, and runs the application against no network: the status page shows.
+The image carries no network or player of its own. Both come from a microSD card, [[Card setup]], and stay in the device's NVS once read. Without a card the firmware starts Wi-Fi, scans, says no `wifi_ssid` is set, and runs the application against no network: the status page shows.
 
 ## The image
 
@@ -78,7 +72,7 @@ Writes into `dist/`: the merged image to flash at 0x0, its three parts (bootload
 esptool --chip esp32c5 --port /dev/ttyACM0 write-flash 0x0 dist/volumio-esp-companion-waveshare-esp32-c5-touch-lcd-28-0.1.0.bin
 ```
 
-Then read the log at 115200 on the same port. What the C5 firmware prints, in order: the chip model and revision as the ROM reports them; the PSRAM detected and the heap sizes; the Wi-Fi band mode set to both bands and read back; a scan with every access point's band, channel, strength and auth (any access point on a channel above 14 is 5 GHz); the connection and address if credentials were built in; the settings read from NVS; the board's bring-up; "panel lit; the application is running" once the first frame is drawn and the backlight comes on; then a heartbeat every 30 s with the free heap, its low-water mark and whether the player is up.
+Then read the log at 115200 on the same port. What the C5 firmware prints, in order: the chip model and revision as the ROM reports them; the PSRAM detected and the heap figures; the card, if one is in the slot, and what `volumio.txt` on it set; the settings read from NVS; the Wi-Fi band mode set to both bands and read back; a scan with every access point's band, channel, strength and auth (any access point on a channel above 14 is 5 GHz); the connection and address if `wifi_ssid` is set; `status.txt` written to the card; the board's bring-up; "panel lit; the application is running" once the first frame is drawn and the backlight comes on; then a heartbeat every 30 s with the free heap, its low-water mark and whether the player is up.
 
 ## What each firmware crate's README adds
 
