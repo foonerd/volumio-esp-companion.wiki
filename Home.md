@@ -4,12 +4,13 @@ Now playing, transport, volume and album art on an ESP32 touch panel, talking to
 
 It grows out of [rpi-waveshare28](https://github.com/foonerd/rpi-waveshare28), the Raspberry Pi runtime for the Waveshare 2.8" SPI LCD. Peter of [PIXIS](https://github.com/PIXISREPO/VOLUMIO-4-TOUCH), who tested that runtime on the PIXIS CB-1, asked for the same on the Waveshare ESP32-C5-Touch-LCD-2.8 and sent the first board. Thank you, Peter.
 
-**Where the project stands.** Pre-alpha, and running on its first board. Every layer exists and is tested on a desktop: the pages, the application loop, the Volumio client, the album-art decoder, the drivers, the ESP-IDF platform crate. On the Waveshare ESP32-C5-Touch-LCD-2.8 the firmware boots, takes its network, its name and its player from a microSD card ([[Card setup]]), joins on 2.4 or 5 GHz, shows the player's face with its album art, and answers to a tap and a swipe. Not yet: sound, the settings page, a second board. Each [release](https://github.com/foonerd/volumio-esp-companion/releases) carries the flashable image and the install steps; [[Building]] is for building it yourself.
+**Where the project stands.** Pre-alpha, and running on its first board. Every layer exists and is tested on a desktop: the pages, the application loop, the Volumio client, the album-art decoder, the drivers, the ESP-IDF platform crate. On the Waveshare ESP32-C5-Touch-LCD-2.8 the firmware boots, takes its network, its name and its player from a microSD card ([[Card setup]]), joins on 2.4 or 5 GHz, shows the player's face with its album art, and answers to a tap and a swipe. Not yet: sound, the settings page, a second board. [[Install]] takes you from the release to the face in ten minutes; [[Building]] is for building it yourself.
 
 ## Start here
 
 | Page | What it is for |
 | --- | --- |
+| [[Install]] | From nothing to the player's face: download, flash from Windows, macOS or Linux, write the card. Start here. |
 | [[Connections]] | How the panel meets the player: the network, the optional serial cable, the board's headers. |
 | [[Boards]] | The boards the project targets, what each carries, the pin map, and where each stands. |
 | [[Building]] | The toolchain, the build, the image and the flash command. |
