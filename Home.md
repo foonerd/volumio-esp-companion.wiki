@@ -37,7 +37,7 @@ flowchart LR
 | --- | --- | --- |
 | core | `core/` | The pages, the drawing surface, the player state model and the Volumio protocol types. No operating system, no chip, no vendor. |
 | hal | `hal/` | The contract between the shared code and a device: the traits the core and the runtime talk to, and the capabilities record a firmware fills in. |
-| drivers | `drivers/<chip>/` | One crate per controller chip, over embedded-hal, used by every board that carries the chip. Today the CH32V003 IO expander and the CST3530 touch controller. |
+| drivers | `drivers/<chip>/` | One crate per controller chip, over embedded-hal, used by every board that carries the chip. Today the CH32V003 IO expander, the CST3530 touch controller and the ES8311 codec. |
 | runtime | `runtime/` | The application: the loop as a state machine the device steps, the gesture derivation, the Volumio client, the album-art gate, the settings. `no_std`, generic over `hal`; the device owns threads, clock and I/O and calls in. |
 | art | `art/` | Album art fetched and decoded (JPEG, PNG) on a thread, for any device with std and the memory. The simulator and an ESP32 on ESP-IDF share it. |
 | platform | `platform/esp-idf/` | What every ESP board shares: the HTTP client, the configuration store over NVS, Wi-Fi and the network status the status page shows. |
