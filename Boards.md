@@ -8,7 +8,7 @@ Three boards share one panel, one touch controller and one shape, and differ in 
 
 | Board | SoC | PSRAM | Flash | Display | Touch | IMU | RTC | TF | Speaker | Mic | Battery | Standing |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ESP32-C5-Touch-LCD-2.8 | ESP32-C5HR8, RISC-V | 8 MB | 32 MB | ST7789, SPI, 240x320 | CST3530 | yes | yes | yes | yes | yes | yes | Firmware boots and reports; the board is on the bench. |
+| ESP32-C5-Touch-LCD-2.8 | ESP32-C5HR8, RISC-V | 8 MB | 32 MB | ST7789, SPI, 240x320 | CST3530 | yes | yes | yes | yes | yes | yes | Firmware written: bring-up through the expander, panel, touch, the application, album art. Awaiting its first run on the board. |
 | ESP32-C6-Touch-LCD-2.8 | ESP32-C6, RISC-V | none | 16 MB | ST7789, SPI, 240x320 | CST3530 | yes | yes | yes | yes | yes | yes | Planned. |
 | ESP32-S3-Touch-LCD-2.8 | ESP32-S3R8, Xtensa | 8 MB | 16 MB | ST7789, SPI, 240x320 | CST3530 | yes | yes | yes | yes | no | yes | Planned. |
 
